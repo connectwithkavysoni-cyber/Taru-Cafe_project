@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taru Cafe तरु कैफे | Premium Café near University, Sagar</title>
+    <meta name="description" content="Taru Cafe (तरु कैफे) - A cozy premium café near Dr. Harisingh Gour Central University, Sagar, MP. Fresh brews, delicious food & warm vibes.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: { 50: '#f0f7ed', 100: '#d9ebd2', 200: '#b5d8aa', 300: '#86bf78', 400: '#5ca34e', 500: '#3d8b35', 600: '#2d6e28', 700: '#245722', 800: '#1f451f', 900: '#1a391b', 950: '#0d200f' },
+                        cream: { 50: '#FDFCFA', 100: '#FAF7F2', 200: '#F5F0E8', 300: '#EDE5D8', 400: '#DED1BD', 500: '#C9B89E' },
+                        wood: { 50: '#faf6f0', 100: '#f0e6d4', 200: '#e0cba6', 300: '#cdab72', 400: '#bb8d47', 500: '#a67530', 600: '#8f5d27', 700: '#764823', 800: '#623c21', 900: '#533320', 950: '#2d1a0f' },
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                        hindi: ['Noto Sans Devanagari', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a391b; }
+        ::-webkit-scrollbar-thumb { background: #3d8b35; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5ca34e; }
+
+        /* Glassmorphism */
+        .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); }
+        .glass-light { background: rgba(255,255,255,0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.3); }
+        .glass-dark { background: rgba(26,57,27,0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+
+        /* Hero parallax */
+        .hero-bg { transition: transform 0.1s ease-out; }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes steamRise { 0% { opacity: 0; transform: translateY(0) scaleX(1); } 50% { opacity: 0.6; } 100% { opacity: 0; transform: translateY(-40px) scaleX(1.5); } }
+        @keyframes leafFloat { 0%, 100% { transform: rotate(0deg) translateY(0); } 25% { transform: rotate(5deg) translateY(-5px); } 75% { transform: rotate(-3deg) translateY(3px); } }
+        @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.5; } 80%, 100% { transform: scale(2); opacity: 0; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease forwards; }
+        .animate-fadeInLeft { animation: fadeInLeft 0.8s ease forwards; }
+        .animate-fadeInRight { animation: fadeInRight 0.8s ease forwards; }
+        .animate-scaleIn { animation: scaleIn 0.6s ease forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-leaf { animation: leafFloat 6s ease-in-out infinite; }
+        .animate-slideDown { animation: slideDown 0.5s ease forwards; }
+
+        .steam { position: absolute; width: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); filter: blur(3px); animation: steamRise 2s ease-out infinite; }
+
+        /* Reveal on scroll */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale { opacity: 0; transform: scale(0.85); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+        /* Menu card hover */
+        .menu-card { transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .menu-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
+        .menu-card:hover .menu-img { transform: scale(1.08); }
+        .menu-img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+        /* Gallery hover */
+        .gallery-item { overflow: hidden; }
+        .gallery-item img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item .gallery-overlay { transition: all 0.4s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* Testimonial card */
+        .testimonial-card { transition: all 0.3s ease; }
+        .testimonial-card:hover { transform: translateY(-4px); }
+
+        /* Button effects */
+        .btn-primary { position: relative; overflow: hidden; transition: all 0.3s ease; }
+        .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s ease; }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(45,110,40,0.3); }
+
+        .btn-outline { position: relative; overflow: hidden; transition: all 0.3s ease; }
+        .btn-outline::before { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 100%; background: #1a391b; transition: width 0.3s ease; z-index: 0; }
+        .btn-outline:hover::before { width: 100%; }
+        .btn-outline span { position: relative; z-index: 1; }
+
+        /* Nav link underline */
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #3d8b35; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Decorative leaf */
+        .leaf-pattern { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 Q35 15 30 30 Q25 15 30 5Z' fill='%233d8b3510'/%3E%3C/svg%3E"); }
+
+        /* Mobile menu */
+        .mobile-menu { clip-path: circle(0% at calc(100% - 40px) 32px); transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
+        .mobile-menu.open { clip-path: circle(150% at calc(100% - 40px) 32px); }
+
+        /* Category pill active */
+        .category-pill { transition: all 0.3s ease; }
+        .category-pill.active { background: #2d6e28; color: white; box-shadow: 0 4px 15px rgba(45,110,40,0.3); }
+
+        /* Smooth image loading */
+        img { opacity: 0; transition: opacity 0.5s ease; }
+        img.loaded { opacity: 1; }
+
+        /* Counter animation */
+        .counter-value { display: inline-block; }
+
+        /* Section divider */
+        .section-divider { height: 1px; background: linear-gradient(to right, transparent, #cdab72, transparent); }
+
+        /* Toast notification */
+        .toast { transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        .toast.show { transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-cream-50 text-forest-950">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-forest-950 flex items-center justify-center">
+        <div class="text-center">
+            <div class="relative mb-6">
+                <i data-lucide="leaf" class="w-16 h-16 text-forest-400 animate-leaf"></i>
+            </div>
+            <h2 class="font-display text-3xl text-cream-100 mb-2">तरु कैफे</h2>
+            <p class="text-cream-400 text-sm tracking-[0.3em] uppercase">Taru Cafe</p>
+            <div class="mt-8 w-48 h-0.5 bg-forest-800 rounded overflow-hidden mx-auto">
+                <div class="h-full bg-forest-400 rounded" style="animation: shimmer 1.5s ease-in-out infinite; background: linear-gradient(90deg, #3d8b35, #86bf78, #3d8b35); background-size: 200% 100%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="relative">
+                        <i data-lucide="leaf" class="w-8 h-8 text-forest-600 group-hover:text-forest-500 transition-colors"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-xl font-bold tracking-wide nav-text-color">Taru</span>
+                        <span class="font-hindi text-sm block -mt-1 nav-text-color opacity-80">तरु कैफे</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-medium tracking-wide nav-text-color hover:text-forest-600 transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium tracking-wide nav-text-color hover:text-forest-600 transition-colors">About</a>
+                    <a href="#menu" class="nav-link text-sm font-medium tracking-wide nav-text-color hover:text-forest-600 transition-colors">Menu</a>
+                    <a href="#gallery" class="nav-link text-sm font-medium tracking-wide nav-text-color hover:text-forest-600 transition-colors">Gallery</a>
+                    <a href="#testimonials" class="nav-link text-sm font-medium tracking-wide nav-text-color hover:text-forest-600 transition-colors">Reviews</a>
+                    <a href="#contact" class="nav-link text-sm font-medium tracking-wide nav-text-color hover:text-forest-600 transition-colors">Contact</a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <a href="tel:+919999999999" class="flex items-center gap-2 text-sm nav-text-color hover:text-forest-600 transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span>Call Us</span>
+                    </a>
+                    <a href="#reserve" class="btn-primary bg-forest-700 hover:bg-forest-600 text-white px-6 py-2.5 rounded-full text-sm font-medium">
+                        Reserve Table
+                    </a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button id="menuToggle" class="lg:hidden relative z-50 w-10 h-10 flex items-center justify-center" aria-label="Toggle menu">
+                    <div class="hamburger-lines">
+                        <span class="block w-6 h-0.5 transition-all duration-300 nav-text-color hamburger-line-1"></span>
+                        <span class="block w-6 h-0.5 mt-1.5 transition-all duration-300 nav-text-color hamburger-line-2"></span>
+                        <span class="block w-4 h-0.5 mt-1.5 transition-all duration-300 nav-text-color hamburger-line-3"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-forest-950/98 lg:hidden flex flex-col items-center justify-center gap-8">
+            <a href="#home" class="text-cream-100 text-2xl font-display hover:text-forest-400 transition-colors mobile-link">Home</a>
+            <a href="#about" class="text-cream-100 text-2xl font-display hover:text-forest-400 transition-colors mobile-link">About</a>
+            <a href="#menu" class="text-cream-100 text-2xl font-display hover:text-forest-400 transition-colors mobile-link">Menu</a>
+            <a href="#gallery" class="text-cream-100 text-2xl font-display hover:text-forest-400 transition-colors mobile-link">Gallery</a>
+            <a href="#testimonials" class="text-cream-100 text-2xl font-display hover:text-forest-400 transition-colors mobile-link">Reviews</a>
+            <a href="#contact" class="text-cream-100 text-2xl font-display hover:text-forest-400 transition-colors mobile-link">Contact</a>
+            <div class="mt-4">
+                <a href="#reserve" class="btn-primary bg-forest-600 hover:bg-forest-500 text-white px-8 py-3 rounded-full text-lg font-medium mobile-link">Reserve Table</a>
+            </div>
+            <div class="flex items-center gap-6 mt-6">
+                <a href="#" class="text-cream-400 hover:text-cream-100 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="text-cream-400 hover:text-cream-100 transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#" class="text-cream-400 hover:text-cream-100 transition-colors"><i data-lucide="map-pin" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 hero-bg">
+            <img src="http://static.photos/restaurant/1200x630/22" alt="Taru Cafe Ambiance" class="w-full h-full object-cover loaded" onload="this.classList.add('loaded')" style="opacity:1">
+            <div class="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-950/70 to-forest-950/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-950/60 via-transparent to-forest-950/30"></div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 right-10 opacity-10 animate-leaf">
+            <i data-lucide="leaf" class="w-32 h-32 text-forest-300"></i>
+        </div>
+        <div class="absolute bottom-20 left-10 opacity-10 animate-leaf" style="animation-delay: 2s">
+            <i data-lucide="leaf" class="w-24 h-24 text-forest-300" style="transform: rotate(180deg)"></i>
+        </div>
+
+        <!-- Steam effects -->
+        <div class="absolute top-1/3 right-1/4 hidden md:block">
+            <div class="steam" style="left:0; top:0; animation-delay:0s; height:12px;"></div>
+            <div class="steam" style="left:6px; top:0; animation-delay:0.5s; height:10px;"></div>
+            <div class="steam" style="left:12px; top:0; animation-delay:1s; height:14px;"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-32 pb-20">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8 animate-fadeInUp" style="animation-delay: 0.2s">
+                    <span class="w-2 h-2 bg-forest-400 rounded-full"></span>
+                    <span class="text-cream-200 text-sm font-medium tracking-wide">Near University, Sagar</span>
+                </div>
+
+                <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-cream-50 font-bold leading-[1.05] mb-4 animate-fadeInUp" style="animation-delay: 0.4s">
+                    Where Nature<br>
+                    <span class="text-forest-400">Meets</span> Flavor
+                </h1>
+
+                <p class="font-hindi text-2xl sm:text-3xl text-cream-300 mb-6 animate-fadeInUp" style="animation-delay: 0.5s">
+                    तरु कैफे — प्रकृति और स्वाद का मिलन
+                </p>
+
+                <p class="text-cream-300/80 text-lg sm:text-xl leading-relaxed mb-10 max-w-lg animate-fadeInUp" style="animation-delay: 0.6s">
+                    A cozy escape nestled near the university. Fresh brews, wholesome bites, and the warmth of nature — all in one place.
+                </p>
+
+                <div class="flex flex-wrap gap-4 animate-fadeInUp" style="animation-delay: 0.8s">
+                    <a href="#menu" class="btn-primary bg-forest-600 hover:bg-forest-500 text-white px-8 py-4 rounded-full text-lg font-medium inline-flex items-center gap-2">
+                        Explore Menu
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#about" class="btn-outline border-2 border-cream-300/30 text-cream-100 hover:border-forest-400 px-8 py-4 rounded-full text-lg font-medium inline-flex items-center gap-2">
+                        <span>Our Story</span>
+                    </a>
+                </div>
+
+                <!-- Quick Info -->
+                <div class="flex flex-wrap items-center gap-6 mt-12 pt-8 border-t border-cream-100/10 animate-fadeInUp" style="animation-delay: 1s">
+                    <div class="flex items-center gap-2 text-cream-300/70 text-sm">
+                        <i data-lucide="clock" class="w-4 h-4 text-forest-400"></i>
+                        <span>8 AM – 11 PM</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-cream-300/70 text-sm">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-forest-400"></i>
+                        <span>University Road, Sagar</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-cream-300/70 text-sm">
+                        <i data-lucide="wifi" class="w-4 h-4 text-forest-400"></i>
+                        <span>Free WiFi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-float">
+            <a href="#about" class="flex flex-col items-center gap-2 text-cream-400/50 hover:text-cream-300 transition-colors">
+                <span class="text-xs tracking-widest uppercase">Scroll</span>
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="relative z-10 bg-forest-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <div class="text-3xl sm:text-4xl font-display font-bold text-forest-400 counter-value" data-target="5">0</div>
+                    <div class="text-cream-400 text-sm mt-1">Years Serving</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s">
+                    <div class="text-3xl sm:text-4xl font-display font-bold text-forest-400 counter-value" data-target="50">0</div>
+                    <div class="text-cream-400 text-sm mt-1">Menu Items</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s">
+                    <div class="text-3xl sm:text-4xl font-display font-bold text-forest-400 counter-value" data-target="10000">0</div>
+                    <div class="text-cream-400 text-sm mt-1">Happy Customers</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s">
+                    <div class="text-3xl sm:text-4xl font-display font-bold text-forest-400 counter-value" data-target="4.9">0</div>
+                    <div class="text-cream-400 text-sm mt-1">Rating ⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 lg:py-32 bg-cream-50 relative overflow-hidden">
+        <div class="absolute -top-32 -right-32 w-64 h-64 bg-forest-100/30 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-32 w-64 h-64 bg-wood-200/30 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Image Side -->
+                <div class="relative reveal-left">
+                    <div class="relative">
+                        <img src="http://static.photos/indoor/640x360/77" alt="Taru Cafe Interior" class="rounded-3xl shadow-2xl w-full object-cover aspect-[4/3]" onload="this.classList.add('loaded')">
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-t from-forest-950/20 to-transparent"></div>
+                    </div>
+                    <!-- Floating card -->
+                    <div class="absolute -bottom-6 -right-4 sm:right-8 glass-light rounded-2xl p-4 sm:p-6 shadow-xl max-w-[200px]">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 bg-forest-600 rounded-full flex items-center justify-center">
+                                <i data-lucide="leaf" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-forest-900">Eco-Friendly</div>
+                                <div class="text-xs text-forest-700">Sustainable Café</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-0.5 mt-1">
+                            <i data-lucide="star" class="w-3 h-3 text-wood-400 fill-wood-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 text-wood-400 fill-wood-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 text-wood-400 fill-wood-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 text-wood-400 fill-wood-400"></i>
+                            <i data-lucide="star" class="w-3 h-3 text-wood-400 fill-wood-400"></i>
+                        </div>
+                    </div>
+                    <!-- Decorative -->
+                    <div class="absolute -top-6 -left-6 w-24 h-24 border-2 border-forest-200 rounded-3xl -z-10"></div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="reveal-right">
+                    <div class="inline-flex items-center gap-2 bg-forest-100 rounded-full px-4 py-1.5 mb-6">
+                        <i data-lucide="heart" class="w-4 h-4 text-forest-600"></i>
+                        <span class="text-forest-700 text-sm font-medium">Our Story</span>
+                    </div>
+
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-forest-950 mb-2 leading-tight">
+                        Rooted in Nature,<br>
+                        Brewed with Love
+                    </h2>
+                    <p class="font-hindi text-xl text-forest-600 mb-6">प्रकृति से जुड़ा, प्यार से बना</p>
+
+                    <p class="text-forest-800/80 text-lg leading-relaxed mb-6">
+                        Born from a love for great coffee and the serenity of nature, <strong class="text-forest-900">Taru Cafe</strong> (तरु — meaning "tree" in Sanskrit) is more than just a café. It's a sanctuary where students, thinkers, and dreamers gather beneath the shade of warmth and flavor.
+                    </p>
+                    <p class="text-forest-800/80 text-lg leading-relaxed mb-8">
+                        Located a stone's throw from <strong class="text-forest-900">Dr. Harisingh Gour Central University</strong>, we've been the go-to spot for freshly brewed coffee, hearty snacks, and meaningful conversations since day one.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-10">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-forest-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="coffee" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900">Freshly Roasted</h4>
+                                <p class="text-sm text-forest-700">Premium single-origin beans</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-forest-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="salad" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900">Organic Options</h4>
+                                <p class="text-sm text-forest-700">Farm-to-table freshness</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-forest-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="music" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900">Live Acoustics</h4>
+                                <p class="text-sm text-forest-700">Weekend live music</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-forest-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="book-open" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900">Reading Corner</h4>
+                                <p class="text-sm text-forest-700">A space for book lovers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#menu" class="btn-primary bg-forest-700 hover:bg-forest-600 text-white px-8 py-3.5 rounded-full font-medium inline-flex items-center gap-2">
+                        View Our Menu
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 lg:py-32 bg-cream-100 relative">
+        <div class="absolute inset-0 opacity-30 leaf-pattern"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Section Header -->
+            <div class="text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 bg-forest-100 rounded-full px-4 py-1.5 mb-6">
+                    <i data-lucide="utensils" class="w-4 h-4 text-forest-600"></i>
+                    <span class="text-forest-700 text-sm font-medium">Our Menu</span>
+                </div>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-forest-950 mb-3">
+                    Crafted with Passion
+                </h2>
+                <p class="font-hindi text-xl text-forest-600 mb-4">जोश से बनाया, प्यार से परोसा</p>
+                <p class="text-forest-700/80 max-w-2xl mx-auto text-lg">
+                    From aromatic coffees to wholesome bites — every item is prepared fresh with locally sourced ingredients.
+                </p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" style="transition-delay: 0.2s">
+                <button class="category-pill active px-5 py-2.5 rounded-full text-sm font-medium bg-cream-200 text-forest-800 hover:bg-forest-700 hover:text-white" data-category="all">
+                    All
+                </button>
+                <button class="category-pill px-5 py-2.5 rounded-full text-sm font-medium bg-cream-200 text-forest-800 hover:bg-forest-700 hover:text-white" data-category="coffee">
+                    ☕ Coffee
+                </button>
+                <button class="category-pill px-5 py-2.5 rounded-full text-sm font-medium bg-cream-200 text-forest-800 hover:bg-forest-700 hover:text-white" data-category="food">
+                    🍽️ Food
+                </button>
+                <button class="category-pill px-5 py-2.5 rounded-full text-sm font-medium bg-cream-200 text-forest-800 hover:bg-forest-700 hover:text-white" data-category="desserts">
+                    🍰 Desserts
+                </button>
+                <button class="category-pill px-5 py-2.5 rounded-full text-sm font-medium bg-cream-200 text-forest-800 hover:bg-forest-700 hover:text-white" data-category="specials">
+                    ⭐ Specials
+                </button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Coffee Items -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="coffee">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/10" alt="Espresso" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute top-4 right-4 bg-forest-600 text-white text-xs font-bold px-3 py-1 rounded-full">Bestseller</div>
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">☕ Coffee</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Classic Espresso</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹80</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">Rich, bold, single-origin espresso with a velvety crema.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="coffee">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/25" alt="Cappuccino" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">☕ Coffee</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Forest Cappuccino</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹120</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">Our signature cappuccino with a hint of vanilla & forest honey.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="coffee">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/33" alt="Cold Brew" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute top-4 right-4 bg-wood-500 text-white text-xs font-bold px-3 py-1 rounded-full">New</div>
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">☕ Coffee</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Cold Brew</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹140</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">24-hour slow-steeped cold brew, smooth & refreshing.</p>
+                    </div>
+                </div>
+
+                <!-- Food Items -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="food">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/42" alt="Sandwich" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute top-4 right-4 bg-forest-600 text-white text-xs font-bold px-3 py-1 rounded-full">Bestseller</div>
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">🍽️ Food</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Taru Club Sandwich</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹150</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">Triple-layered goodness with grilled veggies & taru sauce.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="food">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/55" alt="Pasta" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">🍽️ Food</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Red Sauce Pasta</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹170</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">Creamy tomato basil pasta with a touch of Italian herbs.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="food">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/60" alt="Maggi" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">🍽️ Food</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Taru Special Maggi</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹80</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">Desi masala Maggi loaded with veggies & cheese — a student favorite!</p>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="desserts">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/71" alt="Brownie" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">🍰 Desserts</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Chocolate Brownie</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹120</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">Warm, gooey brownie served with vanilla ice cream.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="desserts">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/88" alt="Cheesecake" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">🍰 Desserts</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Mango Cheesecake</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹150</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">Seasonal mango twist on our classic baked cheesecake.</p>
+                    </div>
+                </div>
+
+                <!-- Specials -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="specials">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/95" alt="Taru Special" class="menu-img w-full h-full object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full animate-pulse">🔥 Chef's Pick</div>
+                        <div class="absolute bottom-4 left-4 glass-dark rounded-full px-3 py-1 text-cream-100 text-xs">⭐ Specials</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold text-forest-900">Taru Feast Platter</h3>
+                            <span class="text-forest-600 font-bold text-lg">₹350</span>
+                        </div>
+                        <p class="text-forest-700/70 text-sm">A grand platter for two — sandwich, fries, shakes & dessert.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Full Menu -->
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="btn-primary bg-forest-700 hover:bg-forest-600 text-white px-8 py-3.5 rounded-full font-medium inline-flex items-center gap-2">
+                    View Full Menu
+                    <i data-lucide="external-link" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offer Banner -->
+    <section class="relative py-20 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="http://static.photos/nature/1200x630/44" alt="Nature Background" class="w-full h-full object-cover" onload="this.classList.add('loaded')" style="opacity:1">
+            <div class="absolute inset-0 bg-forest-900/85"></div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-forest-950/90 to-transparent"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <div class="reveal-left">
+                    <div class="inline-flex items-center gap-2 bg-wood-500/20 rounded-full px-4 py-1.5 mb-6">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-wood-400"></i>
+                        <span class="text-wood-300 text-sm font-medium">Limited Time Offer</span>
+                    </div>
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-cream-50 mb-4 leading-tight">
+                        Student Special<br>
+                        <span class="text-forest-400">Combo @ ₹149</span>
+                    </h2>
+                    <p class="font-hindi text-xl text-cream-300 mb-4">छात्रों के लिए खास ऑफर</p>
+                    <p class="text-cream-300/80 text-lg mb-8 max-w-md">
+                        Show your University ID and get a Coffee + Snack combo at an unbeatable price. Because great coffee shouldn't break the bank!
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#reserve" class="btn-primary bg-wood-500 hover:bg-wood-400 text-white px-8 py-3.5 rounded-full font-medium inline-flex items-center gap-2">
+                            Claim Offer
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="reveal-right flex justify-center lg:justify-end">
+                    <div class="relative">
+                        <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-forest-600/20 flex items-center justify-center">
+                            <div class="w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-forest-600/30 flex items-center justify-center">
+                                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-forest-600/40 flex items-center justify-center glass">
+                                    <div class="text-center">
+                                        <div class="text-5xl sm:text-6xl font-display font-bold text-cream-50">₹149</div>
+                                        <div class="text-cream-300 text-sm mt-1">Combo Deal</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Pulse rings -->
+                        <div class="absolute inset-0 rounded-full border-2 border-forest-400/30" style="animation: pulse-ring 2s ease-out infinite;"></div>
+                        <div class="absolute inset-0 rounded-full border-2 border-forest-400/30" style="animation: pulse-ring 2s ease-out infinite 0.5s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 lg:py-32 bg-cream-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 bg-forest-100 rounded-full px-4 py-1.5 mb-6">
+                    <i data-lucide="camera" class="w-4 h-4 text-forest-600"></i>
+                    <span class="text-forest-700 text-sm font-medium">Gallery</span>
+                </div>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-forest-950 mb-3">
+                    A Glimpse Inside
+                </h2>
+                <p class="font-hindi text-xl text-forest-600 mb-4">तरु कैफे का नज़ारा</p>
+                <p class="text-forest-700/80 max-w-2xl mx-auto text-lg">
+                    Step into our world of warmth, aroma, and rustic charm.
+                </p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="gallery-item col-span-2 row-span-2 rounded-2xl relative cursor-pointer reveal-scale">
+                    <img src="http://static.photos/indoor/640x360/80" alt="Cafe Interior" class="w-full h-full object-cover rounded-2xl aspect-square" onload="this.classList.add('loaded')">
+                    <div class="gallery-overlay absolute inset-0 bg-forest-950/50 rounded-2xl flex items-center justify-center opacity-0">
+                        <div class="text-center">
+                            <i data-lucide="maximize-2" class="w-8 h-8 text-white mx-auto mb-2"></i>
+                            <p class="text-cream-100 font-display text-lg">Cozy Interiors</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl relative cursor-pointer reveal-scale" style="transition-delay: 0.1s">
+                    <img src="http://static.photos/food/320x240/15" alt="Coffee Art" class="w-full h-full object-cover rounded-2xl aspect-square" onload="this.classList.add('loaded')">
+                    <div class="gallery-overlay absolute inset-0 bg-forest-950/50 rounded-2xl flex items-center justify-center opacity-0">
+                        <i data-lucide="maximize-2" class="w-6 h-6 text-white"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl relative cursor-pointer reveal-scale" style="transition-delay: 0.2s">
+                    <img src="http://static.photos/food/320x240/22" alt="Fresh Pastries" class="w-full h-full object-cover rounded-2xl aspect-square" onload="this.classList.add('loaded')">
+                    <div class="gallery-overlay absolute inset-0 bg-forest-950/50 rounded-2xl flex items-center justify-center opacity-0">
+                        <i data-lucide="maximize-2" class="w-6 h-6 text-white"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl relative cursor-pointer reveal-scale" style="transition-delay: 0.3s">
+                    <img src="http://static.photos/nature/320x240/55" alt="Garden Seating" class="w-full h-full object-cover rounded-2xl aspect-square" onload="this.classList.add('loaded')">
+                    <div class="gallery-overlay absolute inset-0 bg-forest-950/50 rounded-2xl flex items-center justify-center opacity-0">
+                        <i data-lucide="maximize-2" class="w-6 h-6 text-white"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl relative cursor-pointer reveal-scale" style="transition-delay: 0.4s">
+                    <img src="http://static.photos/restaurant/320x240/30" alt="Ambiance" class="w-full h-full object-cover rounded-2xl aspect-square" onload="this.classList.add('loaded')">
+                    <div class="gallery-overlay absolute inset-0 bg-forest-950/50 rounded-2xl flex items-center justify-center opacity-0">
+                        <i data-lucide="maximize-2" class="w-6 h-6 text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 lg:py-32 bg-forest-900 relative overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-forest-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-wood-500/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Section Header -->
+            <div class="text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 bg-forest-800 rounded-full px-4 py-1.5 mb-6">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-forest-400"></i>
+                    <span class="text-forest-300 text-sm font-medium">Reviews</span>
+                </div>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-cream-50 mb-3">
+                    What People Say
+                </h2>
+                <p class="font-hindi text-xl text-forest-300">लोग क्या कहते हैं</p>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="testimonial-card glass rounded-2xl p-6 lg:p-8 reveal" style="transition-delay: 0.1s">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                    </div>
+                    <p class="text-cream-200 text-lg leading-relaxed mb-6">
+                        "The best café in Sagar! The Forest Cappuccino is absolutely divine, and the vibe is perfect for studying or just chilling. My go-to place after lectures."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-forest-500 flex items-center justify-center font-display font-bold text-white text-lg">P</div>
+                        <div>
+                            <h4 class="font-semibold text-cream-100">Priya Sharma</h4>
+                            <p class="text-cream-400 text-sm">University Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card glass rounded-2xl p-6 lg:p-8 reveal" style="transition-delay: 0.2s">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                    </div>
+                    <p class="text-cream-200 text-lg leading-relaxed mb-6">
+                        "Finally, a café that feels like home! The Taru Special Maggi and cold brew combo is my comfort food. The greenery and decor make it so Insta-worthy!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-wood-500 flex items-center justify-center font-display font-bold text-white text-lg">A</div>
+                        <div>
+                            <h4 class="font-semibold text-cream-100">Aman Jain</h4>
+                            <p class="text-cream-400 text-sm">Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card glass rounded-2xl p-6 lg:p-8 reveal" style="transition-delay: 0.3s">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-wood-400 fill-wood-400"></i>
+                    </div>
+                    <p class="text-cream-200 text-lg leading-relaxed mb-6">
+                        "The ambiance is magical — like sitting in a forest café! The staff is super friendly, and the cheesecake is to die for. Highly recommend for dates! 💚"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-forest-400 flex items-center justify-center font-display font-bold text-white text-lg">S</div>
+                        <div>
+                            <h4 class="font-semibold text-cream-100">Sneha Patel</h4>
+                            <p class="text-cream-400 text-sm">Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reserve" class="py-20 lg:py-32 bg-cream-100 relative overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-40 h-40 bg-forest-200/40 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Left -->
+                <div class="reveal-left">
+                    <div class="inline-flex items-center gap-2 bg-forest-100 rounded-full px-4 py-1.5 mb-6">
+                        <i data-lucide="calendar" class="w-4 h-4 text-forest-600"></i>
+                        <span class="text-forest-700 text-sm font-medium">Reservation</span>
+                    </div>
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-forest-950 mb-3 leading-tight">
+                        Reserve Your<br>Favorite Spot
+                    </h2>
+                    <p class="font-hindi text-xl text-forest-600 mb-4">अपनी जगह अभी बुक करें</p>
+                    <p class="text-forest-700/80 text-lg mb-8 max-w-md">
+                        Whether it's a cozy corner for two or a group hangout — reserve ahead and we'll have everything ready for you.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-forest-100 rounded-xl flex items-center justify-center">
+                                <i data-lucide="clock" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900">Opening Hours</h4>
+                                <p class="text-forest-700">Mon–Sun: 8:00 AM – 11:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-forest-100 rounded-xl flex items-center justify-center">
+                                <i data-lucide="users" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900">Seating Capacity</h4>
+                                <p class="text-forest-700">Indoor: 40 | Outdoor: 20</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-forest-100 rounded-xl flex items-center justify-center">
+                                <i data-lucide="party-popper" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900">Private Events</h4>
+                                <p class="text-forest-700">Birthday parties, gatherings & more</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Form -->
+                <div class="reveal-right">
+                    <form id="reserveForm" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <h3 class="font-display text-2xl font-bold text-forest-900 mb-6">Book a Table</h3>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-forest-800 mb-1.5">Full Name</label>
+                                <input type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-forest-500 focus:ring-2 focus:ring-forest-200 outline-none transition-all text-forest-900 placeholder:text-forest-400">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-forest-800 mb-1.5">Phone</label>
+                                <input type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-forest-500 focus:ring-2 focus:ring-forest-200 outline-none transition-all text-forest-900 placeholder:text-forest-400">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-forest-800 mb-1.5">Date</label>
+                                <input type="date" required class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-forest-500 focus:ring-2 focus:ring-forest-200 outline-none transition-all text-forest-900">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-forest-800 mb-1.5">Time</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-forest-500 focus:ring-2 focus:ring-forest-200 outline-none transition-all text-forest-900">
+                                    <option value="">Select time</option>
+                                    <option>8:00 AM</option>
+                                    <option>9:00 AM</option>
+                                    <option>10:00 AM</option>
+                                    <option>11:00 AM</option>
+                                    <option>12:00 PM</option>
+                                    <option>1:00 PM</option>
+                                    <option>2:00 PM</option>
+                                    <option>3:00 PM</option>
+                                    <option>4:00 PM</option>
+                                    <option>5:00 PM</option>
+                                    <option>6:00 PM</option>
+                                    <option>7:00 PM</option>
+                                    <option>8:00 PM</option>
+                                    <option>9:00 PM</option>
+                                    <option>10:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-forest-800 mb-1.5">Number of Guests</label>
+                            <div class="flex gap-3">
+                                <button type="button" class="guest-btn w-12 h-12 rounded-xl border border-cream-300 text-forest-800 font-medium hover:bg-forest-600 hover:text-white hover:border-forest-600 transition-all" data-count="1">1</button>
+                                <button type="button" class="guest-btn w-12 h-12 rounded-xl border border-cream-300 text-forest-800 font-medium hover:bg-forest-600 hover:text-white hover:border-forest-600 transition-all active" data-count="2">2</button>
+                                <button type="button" class="guest-btn w-12 h-12 rounded-xl border border-cream-300 text-forest-800 font-medium hover:bg-forest-600 hover:text-white hover:border-forest-600 transition-all" data-count="3">3</button>
+                                <button type="button" class="guest-btn w-12 h-12 rounded-xl border border-cream-300 text-forest-800 font-medium hover:bg-forest-600 hover:text-white hover:border-forest-600 transition-all" data-count="4">4</button>
+                                <button type="button" class="guest-btn w-12 h-12 rounded-xl border border-cream-300 text-forest-800 font-medium hover:bg-forest-600 hover:text-white hover:border-forest-600 transition-all" data-count="5+">5+</button>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-forest-800 mb-1.5">Special Requests</label>
+                            <textarea placeholder="Any dietary requirements or preferences..." rows="3" class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-forest-500 focus:ring-2 focus:ring-forest-200 outline-none transition-all text-forest-900 placeholder:text-forest-400 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full bg-forest-700 hover:bg-forest-600 text-white py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-2">
+                            Confirm Reservation
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-32 bg-cream-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 bg-forest-100 rounded-full px-4 py-1.5 mb-6">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-forest-600"></i>
+                    <span class="text-forest-700 text-sm font-medium">Find Us</span>
+                </div>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-forest-950 mb-3">
+                    Visit Taru Cafe
+                </h2>
+                <p class="font-hindi text-xl text-forest-600">तरु कैफे में आपका स्वागत है</p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-8">
+                <!-- Map -->
+                <div class="lg:col-span-3 rounded-2xl overflow-hidden shadow-lg reveal-left" style="min-height: 400px;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3628.2!2d78.7!3d23.84!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDUwJzI0LjAiTiA3OMKwNDInMDAuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin"
+                        width="100%" height="100%" style="border:0; min-height: 400px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full"></iframe>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 space-y-6 reveal-right">
+                    <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-forest-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900 mb-1">Address</h4>
+                                <p class="text-forest-700">Near University Main Gate,<br>Dr. H.S. Gour Central University Road,<br>Sagar, M.P. – 470003</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-forest-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900 mb-1">Phone</h4>
+                                <a href="tel:+919999999999" class="text-forest-700 hover:text-forest-600 transition-colors">+91 99999 99999</a><br>
+                                <a href="tel:+918888888888" class="text-forest-700 hover:text-forest-600 transition-colors">+91 88888 88888</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-forest-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900 mb-1">Hours</h4>
+                                <p class="text-forest-700">Mon – Fri: 8 AM – 10 PM</p>
+                                <p class="text-forest-700">Sat – Sun: 8 AM – 11 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-forest-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-forest-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-forest-900 mb-1">Email</h4>
+                                <a href="mailto:hello@tarucafe.in" class="text-forest-700 hover:text-forest-600 transition-colors">hello@tarucafe.in</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex gap-3">
+                        <a href="#" class="w-12 h-12 bg-forest-700 hover:bg-forest-600 rounded-xl flex items-center justify-center text-white transition-all hover:-translate-y-1 shadow-md">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-forest-700 hover:bg-forest-600 rounded-xl flex items-center justify-center text-white transition-all hover:-translate-y-1 shadow-md">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-forest-700 hover:bg-forest-600 rounded-xl flex items-center justify-center text-white transition-all hover:-translate-y-1 shadow-md">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-wood-500 hover:bg-wood-400 rounded-xl flex items-center justify-center text-white transition-all hover:-translate-y-1 shadow-md">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-950 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <a href="#home" class="flex items-center gap-3 mb-4">
+                        <i data-lucide="leaf" class="w-7 h-7 text-forest-400"></i>
+                        <div>
+                            <span class="font-display text-xl font-bold text-cream-100">Taru</span>
+                            <span class="font-hindi text-sm block -mt-1 text-cream-400">तरु कैफे</span>
+                        </div>
+                    </a>
+                    <p class="text-cream-400 text-sm leading-relaxed mb-4">
+                        Where nature meets flavor. A cozy café experience near the university, Sagar.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 bg-forest-800 hover:bg-forest-600 rounded-lg flex items-center justify-center text-cream-300 transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-forest-800 hover:bg-forest-600 rounded-lg flex items-center justify-center text-cream-300 transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-forest-800 hover:bg-forest-600 rounded-lg flex items-center justify-center text-cream-300 transition-colors">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display text-lg font-semibold text-cream-100 mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#home" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Home</a></li>
+                        <li><a href="#about" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">About Us</a></li>
+                        <li><a href="#menu" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Menu</a></li>
+                        <li><a href="#gallery" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Gallery</a></li>
+                        <li><a href="#reserve" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Reservations</a></li>
+                    </ul>
+                </div>
+
+                <!-- Menu -->
+                <div>
+                    <h4 class="font-display text-lg font-semibold text-cream-100 mb-4">Popular Items</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#menu" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Forest Cappuccino</a></li>
+                        <li><a href="#menu" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Taru Club Sandwich</a></li>
+                        <li><a href="#menu" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Chocolate Brownie</a></li>
+                        <li><a href="#menu" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Cold Brew</a></li>
+                        <li><a href="#menu" class="text-cream-400 hover:text-forest-400 transition-colors text-sm">Taru Feast Platter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-display text-lg font-semibold text-cream-100 mb-4">Stay Updated</h4>
+                    <p class="text-cream-400 text-sm mb-4">Get exclusive offers & updates straight to your inbox.</p>
+                    <form id="newsletterForm" class="flex gap-2">
+                        <input type="email" required placeholder="Your email" class="flex-1 px-4 py-2.5 rounded-xl bg-forest-800 border border-forest-700 text-cream-100 placeholder:text-cream-500 outline-none focus:border-forest-400 transition-colors text-sm">
+                        <button type="submit" class="px-4 py-2.5 bg-forest-600 hover:bg-forest-500 rounded-xl text-white transition-colors">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="section-divider mb-6"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-cream-500 text-sm">© 2026 Taru Cafe तरु कैफे. All rights reserved.</p>
+                <p class="text-white text-xs">Crafted by Kavy Soni in Sagar, Madhya Pradesh</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-forest-700 hover:bg-forest-600 text-white rounded-full shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed top-6 right-6 z-[100] bg-forest-700 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+        <i data-lucide="check-circle" class="w-5 h-5 text-forest-300 flex-shrink-0"></i>
+        <span id="toastMsg" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-forest-950/95 hidden items-center justify-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-cream-300 hover:text-white transition-colors">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[85vh] rounded-2xl object-contain">
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ============ PRELOADER ============
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                preloader.style.transition = 'opacity 0.6s ease';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 600);
+            }, 1200);
+        });
+
+        // ============ NAVBAR ============
+        const navbar = document.getElementById('navbar');
+        const navTextColorElements = document.querySelectorAll('.nav-text-color');
+        let isScrolled = false;
+
+        function updateNavbar() {
+            const scrollY = window.scrollY;
+            if (scrollY > 80 && !isScrolled) {
+                isScrolled = true;
+                navbar.classList.add('bg-white/95', 'shadow-lg', 'backdrop-blur-xl');
+                navbar.classList.remove('bg-transparent');
+                navTextColorElements.forEach(el => {
+                    el.classList.remove('text-cream-100');
+                    el.classList.add('text-forest-900');
+                });
+                document.querySelectorAll('.hamburger-line-1, .hamburger-line-2, .hamburger-line-3').forEach(el => {
+                    el.classList.remove('bg-cream-100');
+                    el.classList.add('bg-forest-900');
+                });
+            } else if (scrollY <= 80 && isScrolled) {
+                isScrolled = false;
+                navbar.classList.remove('bg-white/95', 'shadow-lg', 'backdrop-blur-xl');
+                navbar.classList.add('bg-transparent');
+                navTextColorElements.forEach(el => {
+                    el.classList.remove('text-forest-900');
+                    el.classList.add('text-cream-100');
+                });
+                document.querySelectorAll('.hamburger-line-1, .hamburger-line-2, .hamburger-line-3').forEach(el => {
+                    el.classList.remove('bg-forest-900');
+                    el.classList.add('bg-cream-100');
+                });
+            }
+        }
+        window.addEventListener('scroll', updateNavbar);
+        updateNavbar();
+
+        // ============ MOBILE MENU ============
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open', menuOpen);
+            document.body.style.overflow = menuOpen ? 'hidden' : '';
+
+            const lines = menuToggle.querySelectorAll('span');
+            if (menuOpen) {
+                lines[0].style.transform = 'rotate(45deg) translate(4px, 4px)';
+                lines[0].style.background = '#F5F0E8';
+                lines[1].style.opacity = '0';
+                lines[2].style.transform = 'rotate(-45deg) translate(4px, -4px)';
+                lines[2].style.width = '24px';
+                lines[2].style.background = '#F5F0E8';
+            } else {
+                lines[0].style.transform = '';
+                lines[1].style.opacity = '1';
+                lines[2].style.transform = '';
+                lines[2].style.width = '16px';
+                updateNavbar();
+            }
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+                const lines = menuToggle.querySelectorAll('span');
+                lines[0].style.transform = '';
+                lines[1].style.opacity = '1';
+                lines[2].style.transform = '';
+                lines[2].style.width = '16px';
+                updateNavbar();
+            });
+        });
+
+        // ============ SCROLL REVEAL ============
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 100;
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // ============ COUNTER ANIMATION ============
+        let countersAnimated = false;
+        function animateCounters() {
+            if (countersAnimated) return;
+            const counters = document.querySelectorAll('.counter-value');
+            const firstCounter = counters[0];
+            if (!firstCounter) return;
+            const rect = firstCounter.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+                countersAnimated = true;
+                counters.forEach(counter => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const start = performance.now();
+                    const isDecimal = target % 1 !== 0;
+
+                    function update(currentTime) {
+                        const elapsed = currentTime - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const current = target * easeOut;
+
+                        if (isDecimal) {
+                            counter.textContent = current.toFixed(1);
+                        } else if (target >= 10000) {
+                            counter.textContent = Math.floor(current).toLocaleString() + '+';
+                        } else {
+                            counter.textContent = Math.floor(current) + '+';
+                        }
+
+                        if (progress < 1) {
+                            requestAnimationFrame(update);
+                        }
+                    }
+                    requestAnimationFrame(update);
+                });
+            }
+        }
+        window.addEventListener('scroll', animateCounters);
+
+        // ============ MENU FILTER ============
+        const categoryPills = document.querySelectorAll('.category-pill');
+        const menuCards = document.querySelectorAll('.menu-card');
+
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                categoryPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+
+                const category = pill.getAttribute('data-category');
+
+                menuCards.forEach((card, index) => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'block';
+                        card.style.animation = `fadeInUp 0.5s ease ${index * 0.08}s forwards`;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ============ GUEST BUTTON SELECT ============
+        const guestBtns = document.querySelectorAll('.guest-btn');
+        guestBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                guestBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.style.background = '';
+                    b.style.color = '';
+                    b.style.borderColor = '';
+                });
+                btn.classList.add('active');
+                btn.style.background = '#2d6e28';
+                btn.style.color = 'white';
+                btn.style.borderColor = '#2d6e28';
+            });
+        });
+        // Set default active
+        const defaultGuest = document.querySelector('.guest-btn[data-count="2"]');
+        if (defaultGuest) {
+            defaultGuest.style.background = '#2d6e28';
+            defaultGuest.style.color = 'white';
+            defaultGuest.style.borderColor = '#2d6e28';
+        }
+
+        // ============ RESERVATION FORM ============
+        document.getElementById('reserveForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('🎉 Reservation confirmed! We\'ll see you soon at Taru Cafe!');
+            e.target.reset();
+            // Reset guest buttons
+            guestBtns.forEach(b => {
+                b.style.background = '';
+                b.style.color = '';
+                b.style.borderColor = '';
+            });
+            if (defaultGuest) {
+                defaultGuest.style.background = '#2d6e28';
+                defaultGuest.style.color = 'white';
+                defaultGuest.style.borderColor = '#2d6e28';
+            }
+        });
+
+        // ============ NEWSLETTER ============
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('✅ Subscribed! Welcome to the Taru family!');
+            e.target.reset();
+        });
+
+        // ============ TOAST NOTIFICATION ============
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // ============ BACK TO TOP ============
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+                backToTop.style.transform = 'translateY(0)';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.transform = 'translateY(16px)';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ============ LIGHTBOX ============
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightboxImg');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // ============ SMOOTH SCROLL ============
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ============ PARALLAX HERO ============
+        window.addEventListener('scroll', () => {
+            const heroBg = document.querySelector('.hero-bg');
+            if (heroBg) {
+                const scroll = window.scrollY;
+                heroBg.style.transform = `translateY(${scroll * 0.3}px)`;
+            }
+        });
+
+        // ============ SET MIN DATE FOR RESERVATION ============
+        const dateInput = document.querySelector('input[type="date"]');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+
+        // ============ IMAGE LAZY LOAD EFFECT ============
+        document.querySelectorAll('img').forEach(img => {
+            if (img.complete) {
+                img.classList.add('loaded');
+            } else {
+                img.addEventListener('load', () => {
+                    img.classList.add('loaded');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
